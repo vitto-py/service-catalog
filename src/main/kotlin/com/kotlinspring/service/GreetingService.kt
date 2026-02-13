@@ -1,5 +1,6 @@
 package com.kotlinspring.service
 
+import org.springframework.beans.factory.annotation.Value
 import org.springframework.stereotype.Service
 /*
 Stereotype annotations are special annotations in Spring used to auto-detect and register beans in the application context. The base annotation is @Component, and other annotations are meta-annotations derived from it:
@@ -12,7 +13,15 @@ Stereotype annotations are special annotations in Spring used to auto-detect and
 
 @Service
 class GreetingService {
-    /*Instead of writting directly in the controller the function
-    one can define here the logic and then inject it on GreetingController */
-    fun retrieveGreeting(name: String) = "Hello $name"
+
+    // try to reference to the message var in the yml file
+    //how you get the message variable from yml? use annotation @value
+    // it takes the value and populates it into the variable
+    @Value("\${message}")
+    lateinit var message: String
+    //A lateinit var in Kotlin is a non-null mutable property (var) that you promise to initialize later
+
+
+
+    fun retrieveGreeting(name: String) = "Hello $name, $message"
 }
