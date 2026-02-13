@@ -29,6 +29,8 @@ dependencies {
 	implementation("tools.jackson.module:jackson-module-kotlin")
 	runtimeOnly("com.h2database:h2")
 	runtimeOnly("org.postgresql:postgresql")
+    //logging
+    implementation("io.github.microutils:kotlin-logging-jvm:2.0.11")
 	testImplementation("org.springframework.boot:spring-boot-starter-data-jpa-test")
 	testImplementation("org.springframework.boot:spring-boot-starter-validation-test")
 	testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test")
@@ -50,4 +52,15 @@ allOpen {
 
 tasks.withType<Test> {
 	useJUnitPlatform()
+}
+
+sourceSets {
+    test {
+        java {
+            // a folder for each type of test
+            // 1. Integration Test
+            // 2. Unit tests
+            setSrcDirs(listOf("src/test/intg", "src/test/unit"))
+        }
+    }
 }
