@@ -27,6 +27,7 @@ dependencies {
 	implementation("org.springframework.boot:spring-boot-starter-webmvc")
 	implementation("org.jetbrains.kotlin:kotlin-reflect")
 	implementation("tools.jackson.module:jackson-module-kotlin")
+    // h2 - in memory data base
 	runtimeOnly("com.h2database:h2")
 	runtimeOnly("org.postgresql:postgresql")
     //logging
@@ -40,6 +41,11 @@ dependencies {
 	//testImplementation("org.springframework.boot:spring-boot-starter-webflux")
 	testImplementation("org.jetbrains.kotlin:kotlin-test-junit5")
 	testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+    
+    //mockito is the standard for Java, mokK is for kotlin
+    testImplementation("io.mockk:mockk:1.13.13") // or newer
+    testImplementation("com.ninja-squad:springmockk:4.0.2") // or newer
+
 }
 
 kotlin {
