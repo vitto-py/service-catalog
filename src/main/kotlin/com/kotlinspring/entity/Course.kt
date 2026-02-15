@@ -7,6 +7,11 @@ import jakarta.persistence.Id
 import jakarta.persistence.Table
 
 // in ENTITY we will represent the objects inside the DB
+/* How to use H2
+ * go to http://localhost:8080/h2-console
+ * check that the URL field on loging is the same that the on in your application.yml
+ * Select the table you would like
+*/
 @Entity
 @Table(name = "Courses")
 data class Course(
